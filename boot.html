@@ -1,0 +1,190 @@
+<style>
+  #sr-start,
+  #sr-start * {
+    box-sizing: border-box;
+  }
+  #sr-start {
+    position: fixed;
+    inset: 0;
+    z-index: 2147483646;
+    display: flex;
+    align-items: center;
+    overflow: auto;
+    padding: max(14px, env(safe-area-inset-top)) max(6vw, env(safe-area-inset-left))
+      max(14px, env(safe-area-inset-bottom));
+    background: #0a1424;
+    color: #f6f8ff;
+    touch-action: pan-y;
+    font:
+      600 15px/1.4 system-ui,
+      sans-serif;
+    text-align: left;
+    letter-spacing: normal;
+  }
+  #sr-start::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 0 33%;
+    background:
+      linear-gradient(90deg, #0a1424, transparent 54%),
+      linear-gradient(0deg, #0a142475, transparent 29%),
+      url('./cover.jpg') 65% 50% / cover no-repeat;
+  }
+  #sr-start section {
+    position: relative;
+    max-width: 430px;
+    width: 45%;
+    margin-block: auto;
+  }
+  #sr-start header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font:
+      800 14px/1.25 system-ui,
+      sans-serif;
+    letter-spacing: 0.19em;
+    text-transform: uppercase;
+  }
+  #sr-start header::before {
+    content: '';
+    background: #ff3453;
+    transform: skew(-12deg);
+    height: 1.36em;
+    width: 6px;
+  }
+  #sr-start header b {
+    font-size: 12px;
+    padding: 3px 7px;
+    letter-spacing: 0.04em;
+    background: #162d48;
+    border: 1px solid #66829b;
+  }
+  #sr-start h1 {
+    font:
+      italic 1000 clamp(32px, min(8.2vw, 13vh), 82px) / 0.98 system-ui,
+      sans-serif;
+    letter-spacing: -0.045em;
+    margin: 0.29em 0;
+    text-transform: uppercase;
+  }
+  #sr-start p {
+    font-size: clamp(13px, 1.6vw, 16px);
+    margin: 10px 0;
+    line-height: 1.4;
+    text-shadow: 0 1px 4px #071221;
+  }
+  #sr-start progress {
+    width: 100%;
+    height: 6px;
+    accent-color: #ff3657;
+    display: block;
+    background: #384960;
+    border: 0;
+  }
+  #sr-start progress::-webkit-progress-bar {
+    background: #384960;
+  }
+  #sr-start progress::-webkit-progress-value {
+    background: #ff3657;
+  }
+  #sr-start nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 18px;
+  }
+  #sr-start a {
+    min-height: 44px;
+    padding: 10px 16px;
+    background: #1e334bd9;
+    border: 1px solid #61758b;
+    color: white;
+    text-decoration: none;
+    font:
+      700 14px/1.35 system-ui,
+      sans-serif;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+  }
+  #sr-start a:first-child {
+    background: #df183a;
+    border-color: #f14162;
+  }
+  #sr-start a:focus-visible {
+    outline: 3px solid #ffcc6b;
+    outline-offset: 3px;
+  }
+  #sr-start a[hidden],
+  #sr-start progress[hidden] {
+    display: none;
+  }
+  #sr-start .apk {
+    background: none;
+    padding: 8px 0;
+    min-height: 38px;
+    border: 0;
+    color: #c7d9ee;
+    font-size: 13px;
+  }
+  @media (orientation: portrait) {
+    #sr-start {
+      align-items: flex-end;
+      padding-bottom: max(6vh, env(safe-area-inset-bottom));
+    }
+    #sr-start::before {
+      inset: 0 0 36%;
+      background:
+        linear-gradient(0deg, #0a1424, transparent 51%),
+        url('./cover.jpg') 66% 44% / cover no-repeat;
+    }
+    #sr-start section {
+      width: 100%;
+      margin: auto 0 0;
+    }
+    #sr-start h1 {
+      font-size: min(13vw, 9vh);
+    }
+  }
+  @media (max-height: 365px) {
+    #sr-start h1 {
+      font-size: 30px;
+      margin: 0.23em 0;
+    }
+    #sr-start br {
+      display: none;
+    }
+    #sr-start nav {
+      margin-top: 10px;
+    }
+    #sr-start p {
+      margin: 7px 0;
+    }
+    #sr-start a {
+      font-size: 13px;
+      min-height: 40px;
+      padding: 8px 13px;
+    }
+  }
+</style>
+<main id="sr-start">
+  <section>
+    <header>Skyline Relay <b>V24</b></header>
+    <h1>The Last <br />Signal</h1>
+    <p role="status" id="sr-info">Opening the game…</p>
+    <progress id="sr-load" aria-label="Loading the city" max="20"></progress>
+    <nav>
+      <a id="sr-retry" href="/open/play-24?retry=1">Retry</a>
+      <a id="sr-high" href="/open/play-24?quality=high">Use High graphics</a>
+      <a
+        id="sr-backup"
+        href="https://skyline-relay-night-shift-13.dappledpixie32.chatgpt.site/play.html?quality=ultra"
+        >Alternate link</a
+      >
+    </nav>
+    <a class="apk" href="/v24/android/Skyline-Relay-24.apk" download="Skyline-Relay-24.apk"
+      >Download Android APK · 25.3 MB</a
+    >
+  </section>
+</main>
